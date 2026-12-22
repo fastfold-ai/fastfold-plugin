@@ -14,7 +14,7 @@
   "repository": "https://github.com/fastfold-ai/fastfold-plugin",
   "extensions": {
     "com.openai": {
-      "onboardingSkill": "./skills/fastfold/SKILL.md",
+      "onboardingSkill": "./skills/run-biology-models/SKILL.md",
       "interface": {
         "displayName": "Fastfold",
         "shortDescription": "Run biology models in chat.",

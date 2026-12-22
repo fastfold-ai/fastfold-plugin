@@ -1,9 +1,9 @@
 ---
-name: fastfold
-description: Run Fastfold biology models and workflows. Use when the user wants a protein structure, a binder design, molecular dynamics, ADMET, a codon or cell model, or the results of a Fastfold run.
+name: run-biology-models
+description: Run a biology model on Fastfold and bring back its results. Use when the user wants to predict a protein structure, design a binder, run molecular dynamics, score ADMET properties, score codon variants, predict a cell's response to a perturbation, or check on a Fastfold run.
 ---
 
-# Fastfold
+# Run biology models on Fastfold
 
 Fastfold runs biology models in the cloud. You reach them through the Fastfold MCP server
 (`https://mcp.fastfold.ai`). The person approves that server once in the browser.
