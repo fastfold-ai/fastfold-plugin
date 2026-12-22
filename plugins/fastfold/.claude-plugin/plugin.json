@@ -8,7 +8,7 @@
   "homepage": "https://docs.fastfold.ai/agents/mcp",
   "repository": "https://github.com/fastfold-ai/fastfold-plugin",
   "keywords": ["fastfold", "biology", "protein", "structure", "admet", "mcp"],
-  "icon": "./assets/logo.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://docs.fastfold.ai/agents/mcp",
   "supportUrl": "https://fastfold.ai/contact",
   "privacyPolicyUrl": "https://fastfold.ai/privacy-policy",
