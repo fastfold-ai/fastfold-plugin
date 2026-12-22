@@ -5,9 +5,10 @@ asks for an account you control, and each review is started by hand after the lo
 
 ## Assets to upload
 
-`plugins/fastfold/assets/logo.png` is a 1024×1024 square of the mark. `logo.svg` is the
-same mark with a unitless square size, which is what the icon checks accept. Both are
-already referenced by the manifests. Do not add a screenshot to the zip.
+`plugins/fastfold/assets/logo.png` is a 1024×1024 square of the mark, and every manifest
+points at it. Keep the plugin folder to Markdown, JSON, and that PNG: the Claude directory
+refuses other file types, SVG and scripts included, from organizations that are not
+Verified. Do not add a screenshot to the zip.
 
 OpenAI only accepts screenshots when the MCP server returns a custom UI. This plugin
 does not, so a screenshot in `plugin.json` fails the upload. Claude's connector carousel

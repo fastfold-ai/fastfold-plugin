@@ -6,7 +6,7 @@
   "author": { "name": "Fastfold", "email": "hello@fastfold.ai" },
   "license": "Apache-2.0",
   "keywords": ["biology", "protein", "structure", "admet", "mcp"],
-  "logo": "assets/logo.svg",
+  "logo": "assets/logo.png",
   "homepage": "https://docs.fastfold.ai/agents/mcp",
   "repository": "https://github.com/fastfold-ai/fastfold-plugin"
 }

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="plugins/fastfold/assets/logo.svg" width="88" alt="Fastfold">
+  <img src="plugins/fastfold/assets/logo.png" width="88" alt="Fastfold">
 </p>
 
 <h1 align="center">Fastfold</h1>
