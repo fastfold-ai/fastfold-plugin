@@ -5,10 +5,12 @@
   "description": "Run Fastfold biology models from Claude: structure prediction, binder design, molecular dynamics, and ADMET. You approve once, then Claude starts runs and reads the results.",
   "author": { "name": "Fastfold", "url": "https://fastfold.ai" },
   "license": "Apache-2.0",
-  "homepage": "https://fastfold.ai/mcp",
+  "homepage": "https://docs.fastfold.ai/agents/mcp",
+  "repository": "https://github.com/fastfold-ai/fastfold-plugin",
+  "keywords": ["fastfold", "biology", "protein", "structure", "admet", "mcp"],
   "icon": "./assets/logo.png",
-  "documentationUrl": "https://fastfold.ai/mcp",
-  "supportUrl": "https://fastfold.ai",
+  "documentationUrl": "https://docs.fastfold.ai/agents/mcp",
+  "supportUrl": "https://fastfold.ai/contact",
   "privacyPolicyUrl": "https://fastfold.ai/privacy-policy",
   "termsOfServiceUrl": "https://fastfold.ai/terms-of-use"
 }

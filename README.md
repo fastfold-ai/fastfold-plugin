@@ -14,17 +14,113 @@
   ·
   <a href="https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Fastfold&connectorUrl=https%3A%2F%2Fmcp.fastfold.ai">Add to Claude</a>
   ·
-  <a href="https://fastfold.ai/mcp">MCP</a>
+  <a href="https://docs.fastfold.ai/agents/mcp">MCP</a>
 </p>
 
-The server is `https://mcp.fastfold.ai`. You approve once in the browser. The agent starts the run and brings back the scores, the files, and a link to the 3D view.
+The plugin bundles one skill and the hosted Fastfold MCP server (`https://mcp.fastfold.ai`).
+You approve once in the browser. The agent starts the run and brings back the scores, the
+files, and a link to the 3D view. Runs spend credits from the workspace you choose.
 
-The plugin is in [`plugins/fastfold`](plugins/fastfold). How to test it on this machine, and where each directory upload starts, is in [PUBLISHING.md](PUBLISHING.md).
+## Install
 
-| Host | Install |
+### Claude Code
+
+In Claude Code:
+
+```
+/plugin marketplace add fastfold-ai/fastfold-plugin
+/plugin install fastfold@fastfold
+```
+
+Or from a shell:
+
+```bash
+claude plugin marketplace add fastfold-ai/fastfold-plugin
+claude plugin install fastfold@fastfold
+```
+
+On Claude Code 2.1.275 or later you can also install in one step:
+
+```
+/plugin install fastfold --marketplace fastfold-ai/fastfold-plugin
+```
+
+Restart Claude Code after installing. The first time a Fastfold tool is used, Claude Code
+opens Fastfold sign-in (OAuth). This package does not contain an API key.
+
+To make the plugin available to everyone working in a repository, add it to that
+repository's `.claude/settings.json`:
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "fastfold": {
+      "source": { "source": "github", "repo": "fastfold-ai/fastfold-plugin" }
+    }
+  },
+  "enabledPlugins": { "fastfold@fastfold": true }
+}
+```
+
+The directory listing, once it is published, is a separate install from inside Claude.
+Until then, the marketplace commands above are the way to install this plugin in Claude Code.
+
+### Cursor
+
+Use [Add to Cursor](https://cursor.com/install-mcp?name=fastfold&config=eyJ1cmwiOiJodHRwczovL21jcC5mYXN0Zm9sZC5haSJ9)
+to connect the MCP server. To install the plugin, open **Customize → Plugins**, import
+this repository, and install **Fastfold**. Cursor reads `.cursor-plugin/marketplace.json`.
+
+### Codex
+
+In the Codex app, open **Plugins → Add → Add plugin marketplace**, enter
+`fastfold-ai/fastfold-plugin` as the source and install **Fastfold**. Or from a shell:
+
+```bash
+codex plugin marketplace add fastfold-ai/fastfold-plugin
+codex plugin add fastfold@fastfold
+```
+
+Codex reads `.agents/plugins/marketplace.json`. The listing name, logo, and starter
+prompts come from `plugins/fastfold/plugin.json`.
+
+## What's included
+
+| Component | What it is |
 | --- | --- |
-| Cursor | [Add to Cursor](https://cursor.com/install-mcp?name=fastfold&config=eyJ1cmwiOiJodHRwczovL21jcC5mYXN0Zm9sZC5haSJ9), or the Marketplace form with this repository |
-| Claude | [Add the connector](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Fastfold&connectorUrl=https%3A%2F%2Fmcp.fastfold.ai). The directory listing is a separate upload of this plugin |
-| Codex | Upload `dist/fastfold-0.1.0.zip`. There is no one-click install link |
+| Skill `fastfold` | Chooses the Fastfold app, reads that app's guide, starts the run, waits, and returns the results |
+| MCP server `fastfold` | Hosted at `https://mcp.fastfold.ai`. Tools cover listing apps, reading a guide, starting a run, waiting, fetching results, and reading the signed-in account |
 
-The model-by-model skills with their own scripts stay in [fastfold-ai/skills](https://github.com/fastfold-ai/skills).
+A typical request is: fold a sequence, design a binder, run molecular dynamics, score
+ADMET, rank codon variants, or predict a cell's response to a perturbation. The skill
+asks `get_app_guide` for the inputs and the meaning of the result fields.
+
+## External services
+
+The plugin talks to Fastfold. It does not call other hosts.
+
+| Service | Used by | What is sent |
+| --- | --- | --- |
+| Fastfold MCP (`https://mcp.fastfold.ai`) | The skill, after you approve the connector | OAuth tokens, the workspace you chose, sequences, SMILES, and other run inputs, run ids, and requests for scores and result files |
+| Fastfold (`https://fastfold.ai`) | You, when you open the `dashboard_url` the agent returns | The browser session for that run's 3D view and files |
+
+Sign-in is OAuth. The plugin folder contains no API key. Runs are private. The agent
+makes a run public only when you ask to share it. See the
+[privacy policy](https://fastfold.ai/privacy-policy) and
+[terms of use](https://fastfold.ai/terms-of-use). The plugin runs no local commands and
+installs no packages. Support is at [fastfold.ai/contact](https://fastfold.ai/contact).
+
+## Repository layout
+
+The plugin itself lives in [`plugins/fastfold/`](plugins/fastfold): its manifests, skill,
+MCP config, license, and icon. The repository root holds the Claude, Cursor, and Codex
+marketplace files. Local test steps and directory submission notes are in
+[PUBLISHING.md](PUBLISHING.md).
+
+The model-by-model skills with their own scripts stay in
+[fastfold-ai/skills](https://github.com/fastfold-ai/skills).
+
+## Licensing
+
+Licensed under the [Apache License, Version 2.0](LICENSE). The hosted Fastfold MCP
+server is a separate work, governed by Fastfold's terms of use.

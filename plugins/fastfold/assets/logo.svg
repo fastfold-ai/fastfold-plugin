@@ -1,26 +1,6 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.0//EN" "http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd">
-<!-- Creator: CorelDRAW 2017 -->
-<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="271" height="271" version="1.0" style="shape-rendering:geometricPrecision; text-rendering:geometricPrecision; image-rendering:optimizeQuality; fill-rule:evenodd; clip-rule:evenodd"
-viewBox="0 0 271 271"
- xmlns:xlink="http://www.w3.org/1999/xlink">
- <defs>
-  <style type="text/css">
-   <![CDATA[
-    .fil3 {fill:#13D8A3}
-    .fil1 {fill:#1678F1}
-    .fil0 {fill:#DB0096}
-    .fil2 {fill:#FFB12F}
-   ]]>
-  </style>
- </defs>
- <g id="Capa_x0020_1">
-  <metadata id="CorelCorpID_0Corel-Layer"/>
-  <g id="_2072966355232">
-   <path class="fil0" d="M108 171l0 0c-24,24 -24,62 0,86l13 13 28 -28c9,-9 9,-22 0,-31l-41 -41z"/>
-   <path class="fil1" d="M163 100l0 0c24,-24 24,-62 0,-86l-13 -13 -28 28c-9,9 -9,23 0,31l41 41z"/>
-   <path class="fil2" d="M162 230l11 -11 27 -27 5 -5c8,-8 6,-24 -5,-34l-37 -37 -46 46 18 18 24 24c8,8 10,20 3,26z"/>
-   <path class="fil3" d="M109 41l-11 11 -27 27 -5 5c-8,8 -6,24 5,34l37 37 46 -46 -18 -18 -24 -24c-8,-8 -10,-20 -3,-26z"/>
-  </g>
- </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="271" height="271" viewBox="0 0 271 271">
+  <path fill="#DB0096" d="M108 171l0 0c-24,24 -24,62 0,86l13 13 28 -28c9,-9 9,-22 0,-31l-41 -41z"/>
+  <path fill="#1678F1" d="M163 100l0 0c24,-24 24,-62 0,-86l-13 -13 -28 28c-9,9 -9,23 0,31l41 41z"/>
+  <path fill="#FFB12F" d="M162 230l11 -11 27 -27 5 -5c8,-8 6,-24 -5,-34l-37 -37 -46 46 18 18 24 24c8,8 10,20 3,26z"/>
+  <path fill="#13D8A3" d="M109 41l-11 11 -27 27 -5 5c-8,8 -6,24 5,34l37 37 46 -46 -18 -18 -24 -24c-8,-8 -10,-20 -3,-26z"/>
 </svg>

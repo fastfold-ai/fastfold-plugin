@@ -49,7 +49,7 @@ CLI is installed.
 ## Cursor Marketplace
 
 1. The repository has to be public.
-2. Open https://cursor.com/marketplace/publish and submit `https://github.com/fastfold-ai/plugins`.
+2. Open https://cursor.com/marketplace/publish and submit `https://github.com/fastfold-ai/fastfold-plugin`.
 3. Cursor reviews the source before it is listed. Updates are reviewed too. They do not pull
    from the repository on their own.
 
@@ -58,16 +58,25 @@ Security reports go to security-reports@cursor.com, not to that address.
 
 ## Claude directory
 
-1. Connect the GitHub account that can push to `fastfold-ai/plugins` on claude.ai.
+Submit the MCP server first, as an MCP connector: `https://mcp.fastfold.ai`. Then submit the
+plugin from the same Claude organization, so the two listings can be paired.
+
+1. Connect the GitHub account that can push to `fastfold-ai/fastfold-plugin` on claude.ai.
 2. Open https://claude.ai/directory/manage and choose Submit new, then Plugin bundle.
-3. Repository `fastfold-ai/plugins`, plugin path `plugins/fastfold`.
+3. Repository `fastfold-ai/fastfold-plugin`, plugin path `plugins/fastfold`.
 4. Validate, answer the data-handling questions, and submit.
 
-The plugin reads the signed-in user's runs and sequences and sends them to the Fastfold API.
-It does not keep a copy beyond the run. It is not for people under 18.
+For the data-handling questions: the plugin sends the signed-in user's run inputs (sequences,
+SMILES) to the Fastfold API and reads their runs and results. It sends nothing to any other
+service and stores nothing on the user's machine. Fastfold keeps run inputs and results in the
+workspace, as the privacy policy describes. It is not for people under 18.
 
-Submit the MCP server on its own as well, from the same portal, as an MCP connector:
-`https://mcp.fastfold.ai`. Claude's docs ask for the connector and the plugin as two submissions.
+Before each submission, run both checks from the repository root:
+
+```bash
+claude plugin validate ./plugins/fastfold
+claude plugin validate .
+```
 
 A plugin uploaded with Add, Upload plugin is the local test. It is not the directory listing.
 

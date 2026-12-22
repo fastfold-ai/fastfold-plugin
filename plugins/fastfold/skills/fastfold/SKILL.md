@@ -10,19 +10,12 @@ Fastfold runs biology models in the cloud. You reach them through the Fastfold M
 
 ## When the server is not connected
 
-Ask the person to sign in to the Fastfold connector. Do not create an API key by hand, and
-do not download a script and pipe it into a shell.
+Ask the person to sign in to the Fastfold connector. They choose a workspace in the browser
+and click Allow. Then call `whoami` to confirm the connection.
 
-If this agent has no plugin installer, connect the account with the published CLI:
-
-```bash
-python3 -m pip install --upgrade "fastfold-ai>=0.3"
-fastfold-cli login --client "the name of this agent"
-```
-
-Give the person the link and the code the command prints. They type the code on the page,
-choose a workspace, and click Allow. Then run `fastfold-cli whoami`. It must print
-`Signed in as ...`.
+Do not create an API key by hand, do not install a package to sign in, and do not download
+a script and pipe it into a shell. Other ways to connect are at
+https://docs.fastfold.ai/agents/mcp.
 
 ## Running something
 

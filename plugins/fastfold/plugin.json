@@ -10,8 +10,8 @@
   },
   "license": "Apache-2.0",
   "keywords": ["biology", "protein", "structure", "admet", "mcp"],
-  "homepage": "https://fastfold.ai/mcp",
-  "repository": "https://github.com/fastfold-ai/plugins",
+  "homepage": "https://docs.fastfold.ai/agents/mcp",
+  "repository": "https://github.com/fastfold-ai/fastfold-plugin",
   "extensions": {
     "com.openai": {
       "onboardingSkill": "./skills/fastfold/SKILL.md",
@@ -22,7 +22,7 @@
         "developerName": "Fastfold",
         "category": "Science",
         "websiteURL": "https://fastfold.ai",
-        "supportURL": "https://fastfold.ai",
+        "supportURL": "https://fastfold.ai/contact",
         "privacyPolicyURL": "https://fastfold.ai/privacy-policy",
         "termsOfServiceURL": "https://fastfold.ai/terms-of-use",
         "defaultPrompt": [
