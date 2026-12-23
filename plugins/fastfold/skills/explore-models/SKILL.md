@@ -1,9 +1,9 @@
 ---
-name: run-biology-models
-description: Run a biology model on Fastfold and bring back its results. Use when the user wants to predict a protein structure, design a binder, run molecular dynamics, score ADMET properties, score codon variants, predict a cell's response to a perturbation, or check on a Fastfold run.
+name: explore-models
+description: Explore Fastfold models and run the one that fits. Use when the user wants a protein structure, a binder design, molecular dynamics, ADMET, codon scoring, a cell-response prediction, a structure question, or help choosing among Fastfold apps.
 ---
 
-# Run biology models on Fastfold
+# Explore Fastfold models
 
 Fastfold runs biology models in the cloud. You reach them through the Fastfold MCP server
 (`https://mcp.fastfold.ai`). The person approves that server once in the browser.
@@ -33,10 +33,13 @@ and point them at https://fastfold.ai/apps. Do not invent inputs that the guide 
 ## Choosing an app
 
 - A structure from a sequence, with or without ligands: a fold model. Boltz-2 when they also
-  want affinity to a ligand.
-- A designed binder: BoltzGen.
+  want affinity to a ligand. Use the `fold` skill.
+- A designed binder: BoltzGen. Use the `boltzgen` skill.
+- A new sequence from a description: DeNovo-Pinal. Use the `denovo-pinal` skill.
 - How a structure moves: OpenMM, or BioEmu2 for an equilibrium ensemble.
+- All-atom protein-ligand dynamics: OpenMMDL.
 - Drug-like properties of a molecule: ADMET.
 - Codon variants: CodonFM. A gene-expression response: CellGemma.
+- A question about a structure: Evolla.
 
 `get_app_guide` is the source for inputs, cost, and what the result fields mean.

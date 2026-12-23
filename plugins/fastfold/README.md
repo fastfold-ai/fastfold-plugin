@@ -1,10 +1,19 @@
 # Fastfold
 
 Run structure prediction, binder design, molecular dynamics, ADMET, codon scoring, and
-cell models from Claude. The plugin adds one skill and the hosted Fastfold MCP server
-(`https://mcp.fastfold.ai`).
+cell models from Cursor and other agents. The plugin adds MCP skills, a Fastfold rule,
+and the hosted Fastfold MCP server (`https://mcp.fastfold.ai`).
 
 ## Install
+
+### Cursor
+
+Open **Customize → Plugins**, import `fastfold-ai/fastfold-plugin`, and install **Fastfold**.
+Approve the Fastfold MCP server in the browser when Cursor asks. The plugin adds skills,
+the `fastfold` rule, the `fastfold` agent, and the commands `/fastfold:apps`,
+`/fastfold:runs`, and `/fastfold:account`.
+
+### Claude Code
 
 In Claude Code:
 
@@ -46,10 +55,11 @@ repository's `.claude/settings.json`:
 ## What it does
 
 Ask for a structure, a binder, a molecular dynamics run, an ADMET score, a codon ranking,
-or a cell-response prediction. The skill lists the Fastfold apps, reads the guide for the
-app that fits, starts the run, waits until it finishes, and returns the scores, the files,
-and a `dashboard_url`. That page is the 3D view. Runs spend credits from the workspace
-you choose.
+or a cell-response prediction. `explore-models` helps choose the app. The other skills
+cover fold, BoltzGen, OpenMM, OpenMMDL, BioEmu2, ADMET, CodonFM, CellGemma, DeNovo-Pinal,
+and Evolla. Each skill reads the app guide, starts the run, waits until it finishes, and
+returns the scores, the files, and a `dashboard_url`. That page is the 3D view. Runs spend
+credits from the workspace you choose.
 
 ## Data and sign-in
 

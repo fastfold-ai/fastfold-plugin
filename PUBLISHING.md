@@ -21,9 +21,11 @@ Fastfold URL filled in, and one finished structure with its scores.
 
 ## Test on this machine first
 
-**Cursor.** The plugin is linked at `~/.cursor/plugins/local/fastfold`. Reload the window
-(Developer: Reload Window). It shows up under Customize, Plugins. Sign in to the Fastfold
-MCP server when Cursor says it needs login. Ask the agent to list the Fastfold apps.
+**Cursor.** Copy the plugin folder into `~/.cursor/plugins/local/fastfold`. Do not use a
+symlink to the repository: Cursor skips a local plugin whose symlink points outside that
+folder. Reload the window (Developer: Reload Window). It shows up under Customize, Plugins.
+Sign in to the Fastfold MCP server when Cursor says it needs login. Ask the agent to list
+the Fastfold apps.
 
 **Codex.** From this repository:
 
@@ -41,7 +43,7 @@ repository or refresh plugins and install Fastfold from the local source.
 scripts/package.sh
 ```
 
-In claude.ai: Customize, Plugins, Add, Upload plugin, and choose `dist/fastfold-0.1.0.zip`.
+In claude.ai: Customize, Plugins, Add, Upload plugin, and choose `dist/fastfold-0.2.0.zip`.
 Connect the Fastfold connector and sign in. The same zip is what OpenAI's upload page takes.
 
 `claude plugin validate ./plugins/fastfold` checks the Claude manifest when the Claude Code
@@ -86,7 +88,7 @@ A plugin uploaded with Add, Upload plugin is the local test. It is not the direc
 1. In the OpenAI platform, pick the organization and complete identity verification
    (individual or business). Organization owners can submit. Others need Apps Management Write.
 2. Open https://developers.openai.com/plugins and the Plugins page, then Upload plugin.
-3. Upload `dist/fastfold-0.1.0.zip` from `scripts/package.sh`.
+3. Upload `dist/fastfold-0.2.0.zip` from `scripts/package.sh`.
 4. Wait for the metadata and MCP scans. Fix findings and upload again.
 5. Add reviewer credentials for a Fastfold account the reviewer can sign in with, five cases
    that should work, three that should fail, a short screen recording, and release notes.
@@ -104,9 +106,14 @@ ChatGPT can show a tool result as an iframe through the MCP Apps standard
 with no UI, because Codex and Claude Code do not render it.
 
 Do not bundle Mol* into the first submission. The viewer Fastfold already serves at the
-`dashboard_url` of a run is the 3D view, and the skill tells the agent to hand that link
+`dashboard_url` of a run is the 3D view, and the skills tell the agent to hand that link
 over. A later `show_structure` tool can return an MCP Apps resource that embeds the same
 viewer. Mol* itself is large to inline, and the iframe may not be allowed to pull it from
 a third-party CDN. The practical build is a page on `fastfold.ai` made to be framed, or a
 small viewer bundled into the tool resource, attached only to that one tool so the other
 tools stay text.
+
+Claude Code already turns each skill into a slash command, such as `/fastfold:fold`.
+Cursor also loads the `commands/` folder, so this plugin ships `/fastfold:apps`,
+`/fastfold:runs`, and `/fastfold:account` for listing apps, recent runs, and the
+signed-in account.

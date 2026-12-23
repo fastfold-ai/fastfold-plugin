@@ -1,7 +1,7 @@
 {
   "name": "fastfold",
   "displayName": "Fastfold",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Run Fastfold biology models from Claude: structure prediction, binder design, molecular dynamics, and ADMET. You approve once, then Claude starts runs and reads the results.",
   "author": { "name": "Fastfold", "url": "https://fastfold.ai" },
   "license": "Apache-2.0",

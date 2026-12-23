@@ -9,7 +9,16 @@
     {
       "name": "fastfold",
       "source": "fastfold",
-      "description": "Run Fastfold biology models from your agent."
+      "description": "Run Fastfold biology models from Cursor: structure prediction, binder design, molecular dynamics, ADMET, codon scoring, and cell-response prediction.",
+      "version": "0.2.0",
+      "author": { "name": "Fastfold", "email": "hello@fastfold.ai" },
+      "homepage": "https://docs.fastfold.ai/agents/mcp",
+      "repository": "https://github.com/fastfold-ai/fastfold-plugin",
+      "license": "Apache-2.0",
+      "logo": "plugins/fastfold/assets/logo.png",
+      "category": "Science",
+      "keywords": ["fastfold", "biology", "protein", "structure", "admet", "mcp"],
+      "tags": ["science", "biology", "mcp"]
     }
   ]
 }

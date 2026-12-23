@@ -17,7 +17,7 @@
   <a href="https://docs.fastfold.ai/agents/mcp">MCP</a>
 </p>
 
-The plugin bundles one skill and the hosted Fastfold MCP server (`https://mcp.fastfold.ai`).
+The plugin bundles MCP skills and the hosted Fastfold MCP server (`https://mcp.fastfold.ai`).
 You approve once in the browser. The agent starts the run and brings back the scores, the
 files, and a link to the 3D view. Runs spend credits from the workspace you choose.
 
@@ -88,12 +88,15 @@ prompts come from `plugins/fastfold/plugin.json`.
 
 | Component | What it is |
 | --- | --- |
-| Skill `fastfold` | Chooses the Fastfold app, reads that app's guide, starts the run, waits, and returns the results |
+| Skills | `explore-models` chooses the app. Other skills cover fold, BoltzGen, OpenMM, OpenMMDL, BioEmu2, ADMET, CodonFM, CellGemma, DeNovo-Pinal, and Evolla. Each skill reads the app guide, starts the run, waits, and returns the results. |
+| Rule `fastfold` | Tells Cursor to use the Fastfold MCP server, OAuth sign-in, and the matching skill. |
+| Agent `fastfold` | A Cursor agent that runs Fastfold models and returns the dashboard link. |
+| Commands | `/fastfold:apps`, `/fastfold:runs`, and `/fastfold:account`. |
 | MCP server `fastfold` | Hosted at `https://mcp.fastfold.ai`. Tools cover listing apps, reading a guide, starting a run, waiting, fetching results, and reading the signed-in account |
 
 A typical request is: fold a sequence, design a binder, run molecular dynamics, score
-ADMET, rank codon variants, or predict a cell's response to a perturbation. The skill
-asks `get_app_guide` for the inputs and the meaning of the result fields.
+ADMET, rank codon variants, or predict a cell's response to a perturbation. The skills
+ask `get_app_guide` for the inputs and the meaning of the result fields.
 
 ## External services
 
@@ -112,13 +115,14 @@ installs no packages. Support is at [fastfold.ai/contact](https://fastfold.ai/co
 
 ## Repository layout
 
-The plugin itself lives in [`plugins/fastfold/`](plugins/fastfold): its manifests, skill,
-MCP config, license, and icon. The repository root holds the Claude, Cursor, and Codex
-marketplace files. Local test steps and directory submission notes are in
+The plugin itself lives in [`plugins/fastfold/`](plugins/fastfold): its manifests, MCP
+skills, MCP config, license, and icon. The repository root holds the Claude, Cursor, and
+Codex marketplace files. Local test steps and directory submission notes are in
 [PUBLISHING.md](PUBLISHING.md).
 
-The model-by-model skills with their own scripts stay in
-[fastfold-ai/skills](https://github.com/fastfold-ai/skills).
+The local skills that run scripts with an API key stay in
+[fastfold-ai/skills](https://github.com/fastfold-ai/skills). The plugin skills are the
+MCP versions of those workflows.
 
 ## Licensing
 

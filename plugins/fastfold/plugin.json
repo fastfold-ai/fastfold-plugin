@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "fastfold",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Run Fastfold biology models from your agent: structure prediction, binder design, molecular dynamics, and ADMET.",
   "author": {
     "name": "Fastfold",
@@ -14,7 +14,7 @@
   "repository": "https://github.com/fastfold-ai/fastfold-plugin",
   "extensions": {
     "com.openai": {
-      "onboardingSkill": "./skills/run-biology-models/SKILL.md",
+      "onboardingSkill": "./skills/explore-models/SKILL.md",
       "interface": {
         "displayName": "Fastfold",
         "shortDescription": "Run biology models in chat.",

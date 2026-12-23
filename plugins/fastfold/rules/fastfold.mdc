@@ -1,0 +1,29 @@
+---
+description: Guidance for running Fastfold biology models through the Fastfold MCP server.
+alwaysApply: false
+---
+
+# Fastfold
+
+Use the Fastfold MCP server at `https://mcp.fastfold.ai`. The person signs in once in the browser. Do not ask for an API key, and do not run local Fastfold scripts from this plugin.
+
+## Run a model
+
+1. Call `whoami` if the connection is unclear.
+2. Call `list_apps`, then `get_app_guide` for the app that fits.
+3. Copy the shape of a guide example. Do not invent fields the guide does not show.
+4. Call `run_app`, give the person the `dashboard_url`, then `wait_for_run` and `get_results`.
+
+Runs spend credits from the workspace the person chose. Leave a run private unless they ask to share it.
+
+## Choose the skill
+
+- Choosing among apps: `explore-models`
+- Structure or affinity: `fold`
+- Binder design: `boltzgen`
+- Sequence from a description: `denovo-pinal`
+- Dynamics: `openmm`, `openmmdl`, or `bioemu2`
+- Molecule properties: `admet`
+- Codons: `codonfm`
+- Cell response: `cellgemma`
+- Question about a structure: `evolla`
